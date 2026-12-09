@@ -38,6 +38,22 @@ export const videos = {
       en: 'Highlights from our debut concert with “La gracia y el gozo” (Música en Adviento, 26 December 2025).',
     },
   },
+  quijoteTrailer: {
+    id: 'FkXp1R2em00',
+    title: { es: 'Tráiler del estreno', en: 'Premiere trailer' },
+    caption: {
+      es: 'Fragmentos del estreno en Clásicos en Verano 2026 (Comunidad de Madrid). Dramaturgia de Beatriz González Calderón y vestuario de Berta Grasset.',
+      en: 'Excerpts from the premiere at Clásicos en Verano 2026 (Comunidad de Madrid). Dramaturgy by Beatriz González Calderón, costumes by Berta Grasset.',
+    },
+  },
+  quijoteWorld: {
+    id: 'FFrh3yKsJ9c',
+    title: { es: '«When the world first knew creation», de Henry Purcell', en: '“When the world first knew creation” by Henry Purcell' },
+    caption: {
+      es: 'Don Quijote acaba de liberar a los galeotes y uno de ellos lo celebra cantando que, desde que el mundo es mundo, ser pícaro es la profesión más alta. En directo en el estreno (San Martín de Valdeiglesias, 14 de agosto de 2026).',
+      en: 'Don Quixote has just freed the galley slaves, and one of them celebrates by singing that, since the world began, roguery has been the highest calling. Live at the premiere (San Martín de Valdeiglesias, 14 August 2026).',
+    },
+  },
 };
 
 export const imageCredits = {

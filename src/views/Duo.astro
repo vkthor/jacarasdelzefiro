@@ -3,12 +3,16 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Dropcap from '../components/Dropcap.astro';
 import PageHead from '../components/PageHead.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
 import Portrait from '../components/Portrait.astro';
 import { musicians } from '../data/musicians';
+import { videos } from '../data/site';
 import { tr, ui, url, type Lang } from '../i18n';
 import { inline } from '../utils';
 import duo from '../assets/fotos/duo-del-zefiro.jpg';
 import pareja from '../assets/graficos/pareja-baile.webp';
+import posterTrailer from '../assets/fotos/video-quijote-trailer.jpg';
+import posterWorld from '../assets/fotos/video-quijote-when-the-world.jpg';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -43,7 +47,7 @@ const t = {
     { l: { es: 'Estreno', en: 'Premiere' }, v: { es: 'Clásicos en Verano (Comunidad de Madrid), del 14 al 16 de agosto de 2026, tres funciones', en: 'Clásicos en Verano (Comunidad de Madrid), 14–16 August 2026, three performances' } },
   ],
   program: { es: 'Programa', en: 'Programme' },
-  watch: { es: 'Mira el tráiler del estreno en Instagram', en: 'Watch the premiere trailer on Instagram' },
+  watch: { es: 'Míralo', en: 'Watch' },
 };
 const works = [
   ['When the world first knew creation', 'Henry Purcell'],
@@ -80,7 +84,18 @@ const works = [
       <ol class="duo-works">
         {works.map(([w, c]) => <li><em>{w}</em><span>{c}</span></li>)}
       </ol>
-      <p class="center" style="margin-top:2rem"><a class="btn" href="https://www.instagram.com/p/DeBdY_sBIPD/" rel="noopener">{tr(t.watch, lang)}</a></p>
+    </div>
+  </section>
+  <section class="section night">
+    <div class="wrap" style="max-width: 980px">
+      {[[videos.quijoteTrailer, posterTrailer], [videos.quijoteWorld, posterWorld]].map(([v, poster], i) => (
+        <div class:list={{ 'duo-video': i > 0 }}>
+          {i === 0 && <p class="kicker center">{tr(t.watch, lang)}</p>}
+          <h2 class="title-section center" style="margin-bottom: 1.5rem">{tr(v.title, lang)}</h2>
+          <VideoEmbed id={v.id} title={tr(v.title, lang)} poster={poster} lang={lang} />
+          <p class="caption center" style="color:#cdbfa9; max-width:70ch; margin-inline:auto">{tr(v.caption, lang)}</p>
+        </div>
+      ))}
     </div>
   </section>
   <section class="section">
@@ -112,6 +127,7 @@ const works = [
   .duo-works li::before { content: counter(w, upper-roman); font-family: var(--display); color: var(--gold-ink); width: 2.4rem; flex-shrink: 0; font-size: 0.85rem; padding-top: 0.2rem; }
   .duo-works em { flex: 1; font-size: 1.15rem; color: var(--maroon); }
   .duo-works span { color: var(--ink-soft); text-align: right; }
+  .duo-video { margin-top: clamp(48px, 7vw, 88px); }
   .duo-people { display: flex; justify-content: center; gap: clamp(32px, 8vw, 120px); flex-wrap: wrap; }
   .duo-person { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--maroon); font-size: 1.2rem; }
 </style>
