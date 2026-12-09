@@ -9,6 +9,7 @@ import { tr, ui, url, type Lang } from '../i18n';
 import { inline } from '../utils';
 import playa1 from '../assets/fotos/playa-1.jpg';
 import playa2 from '../assets/fotos/playa-2.jpg';
+import duo from '../assets/fotos/duo-del-zefiro.jpg';
 import logo from '../assets/logo/logo.png';
 import trepador from '../assets/graficos/ave-trepador.webp';
 import { getImage } from 'astro:assets';
@@ -17,6 +18,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const hd1 = await getImage({ src: playa1, width: 2800, format: 'jpg', quality: 90 });
 const hd2 = await getImage({ src: playa2, width: 2800, format: 'jpg', quality: 90 });
+const hdDuo = await getImage({ src: duo, width: 2400, format: 'jpg', quality: 90 });
 const logoPng = await getImage({ src: logo, width: 1000, format: 'png' });
 
 const t = {
@@ -38,6 +40,7 @@ const t = {
   credits: { es: 'Créditos de las fotos', en: 'Photo credits' },
   photo: { es: 'Foto de grupo', en: 'Group photo' },
   logo: { es: 'Logotipo (PNG)', en: 'Logo (PNG)' },
+  duoPhoto: { es: 'Dúo del Zéfiro', en: 'Dúo del Zéfiro' },
   dossiers: { es: 'Dossieres', en: 'Dossiers' },
 };
 ---
@@ -88,6 +91,10 @@ const t = {
           <Image src={playa2} alt="" width={420} format="webp" quality={72} />
           <span>{tr(t.photo, lang)} 2 · JPG · Domingo Campillo</span>
         </a>
+        <a class="kit__item kit__item--duo" href={hdDuo.src} download="duo-del-zefiro.jpg">
+          <Image src={duo} alt="" width={420} format="webp" quality={72} />
+          <span>{tr(t.duoPhoto, lang)} · JPG · Víctor Cruz</span>
+        </a>
         <a class="kit__item kit__item--logo" href={logoPng.src} download="jacaras-del-zefiro-logo.png">
           <Image src={logo} alt="" width={260} />
           <span>{tr(t.logo, lang)}</span>
@@ -128,12 +135,14 @@ const t = {
   .mentions li { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
   .mentions a { display: inline-block; padding: 0.3rem 0; text-decoration: none; }
   .mentions__date { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--gold-ink); margin-left: 0.4rem; }
-  .kit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 2rem 0 3rem; }
+  .kit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin: 2rem 0 3rem; }
   .kit__item { display: flex; flex-direction: column; gap: 0.6rem; text-decoration: none; color: var(--ink); font-family: var(--sans); font-size: 0.76rem; letter-spacing: 0.05em; }
   .kit__item :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--line); transition: transform 0.3s; }
+  .kit__item--duo :global(img) { object-position: 50% 20%; }
   .kit__item--logo :global(img) { object-fit: contain; background: var(--paper-warm); padding: 1rem; }
   .kit__item:hover :global(img) { transform: translateY(-3px); }
-  @media (max-width: 760px) { .kit { grid-template-columns: 1fr; } }
+  @media (max-width: 980px) { .kit { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .kit { grid-template-columns: 1fr; } }
   .kit-h { font-family: var(--display); color: var(--maroon); font-size: 1.3rem; }
   .dl, .credits { padding-left: 1.1rem; }
   .dl a { display: inline-block; padding: 0.35rem 0; }

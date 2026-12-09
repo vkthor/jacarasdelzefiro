@@ -23,7 +23,7 @@ npm run build      # genera la web final en dist/
 - `src/views/`: el diseño de cada página (las rutas de `src/pages/` sólo las llaman, en español y en inglés).
 - `src/i18n/index.ts`: rutas traducidas y textos de la interfaz.
 - `src/assets/`: fotos, retratos y gráficos (Astro los convierte a WebP del tamaño justo).
-- `public/dossieres/`: versiones web de los dossieres (sin teléfono). Se generan desde los originales de Proyecto-Jacaras (`*-v2.pdf`).
+- `public/dossieres/`: versiones web de los dossieres (sin teléfono). Se copian de las últimas versiones de Proyecto-Jacaras (`*-v2.pdf`, y `*-v3.pdf` en los de Navidad).
 
 ## Ver la web en tu ordenador
 
@@ -35,7 +35,7 @@ Cada cambio subido a la rama `main` se publica solo en GitHub Pages (ver `.githu
 
 ## Privacidad
 
-La web no usa cookies ni analítica. Las tipografías van en el propio servidor y los vídeos de YouTube no se cargan hasta que se pulsa «reproducir».
+La web no usa cookies. Para contar visitas usa Cloudflare Web Analytics, que no pone cookies ni guarda la IP de quien visita; el token está en `cloudflareToken` de `src/data/site.ts` (si se deja vacío, la web deja de cargarlo) y la política de privacidad lo explica. Las tipografías van en el propio servidor y los vídeos de YouTube no se cargan hasta que se pulsa «reproducir».
 
 ## Derechos
 
